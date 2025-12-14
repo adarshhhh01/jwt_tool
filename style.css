@@ -1,0 +1,147 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+}
+
+:root {
+    --bg-primary: #020617;
+    --board-bg: #20264a;
+    --snake-body: #22c55e;
+    --snake-head: #4ade80;
+    --food: #ef4444;
+    --text: #f8fafc;
+    --border: #475569;
+}
+
+body {
+    background: var(--bg-primary);
+    color: var(--text);
+    font-family: system-ui, sans-serif;
+}
+
+main, section {
+    height: 100%;
+    width: 100%;
+}
+
+section {
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    background: var(--board-bg);
+}
+
+/* Info bar */
+.infos {
+    display: flex;
+    justify-content: space-between;
+}
+
+.info {
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+/* Board */
+.board {
+    flex-grow: 1;
+    border: 2px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+    grid-template-rows: repeat(auto-fill, minmax(50px, 1fr));
+}
+
+/* Blocks */
+.block {
+    border-radius: 50%;
+}
+
+/* Snake body */
+.fill {
+    background: linear-gradient(135deg, #22c55e, #15803d);
+    border-radius: 40%;
+    position: relative;
+}
+
+/* Snake head */
+.fill.head {
+    background: linear-gradient(135deg, var(--snake-head), #16a34a);
+    border-radius: 50%;
+}
+
+/* Eyes */
+.fill.head::before,
+.fill.head::after {
+    content: "";
+    position: absolute;
+    top: 12px;
+    width: 6px;
+    height: 6px;
+    background: black;
+    border-radius: 50%;
+}
+
+.fill.head::before {
+    left: 10px;
+}
+
+.fill.head::after {
+    right: 10px;
+}
+
+/* Food */
+.food {
+    background: radial-gradient(circle, #ef4444, #7f1d1d);
+    border-radius: 50%;
+    animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+    from { transform: scale(0.9); }
+    to { transform: scale(1.1); }
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    inset: 0;
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.start-game,
+.restart-game {
+    background: #020617;
+    padding: 32px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+}
+
+.restart-game {
+    display: none;
+}
+
+.btn {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: scale(1.1);
+}
